@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex | Personal CV</title>
+    <style>
+        /* 全局样式与变量 */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 顶部导航与语言切换按钮 */
+        header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+
+        .lang-btn {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .lang-btn:hover {
+            background-color: var(--accent);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* 个人简介区域 */
+        .profile-section {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #38bdf8, #818cf8); /* 占位渐变头像 */
+        }
+
+        .profile-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-section p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 板块通用样式 */
+        section {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        /* 经历与教育时光轴样式 */
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent);
+        }
+
+        .time-place {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* 技能标签样式 */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* 项目展示网格 */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1-fraction));
+            gap: 20px;
+        }
+
+        .project-card {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        /* 联系方式 */
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-info a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 600px) {
+            .time-place {
+                flex-direction: column;
+            }
+            .profile-section h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 导航与语言切换 -->
+        <header>
+            <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">English</button>
+        </header>
+
+        <!-- 个人简介 -->
+        <div class="profile-section">
+            <div class="avatar" style="margin: 0 auto 20px auto;"></div>
+            <h1 id="name">张俊杰</h1>
+            <p id="title">资深全栈工程师 & 独立开发者</p>
+        </div>
+
+        <!-- 关于我 -->
+        <section id="about-section">
+            <h2 id="about-heading">关于我</h2>
+            <p id="about-text">拥有 5 年以上全栈开发经验，热衷于构建高效、可扩展且用户体验极佳的 Web 应用程序。擅长现代前端框架、微服务架构以及数据可视化分析。</p>
+        </section>
+
+        <!-- 工作经历 -->
+        <section id="experience-section">
+            <h2 id="exp-heading">工作经历</h2>
+            
+            <div class="timeline-item">
+                <div class="time-place">
+                    <span id="exp1-time">2024 - 至今</span>
+                    <span id="exp1-company">TechInnovate 科技公司</span>
+                </div>
+                <div class="job-title" id="exp1-title">高级全栈开发工程师</div>
+                <p id="exp1-desc">负责核心 SaaS 平台的设计与开发，将系统性能提升了 40%，并带领团队完成了向微服务架构的迁移。</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-place">
+                    <span id="exp2-time">2021 - 2024</span>
+                    <span id="exp2-company">PixelCraft 工作室</span>
+                </div>
+                <div class="job-title" id="exp2-title">前端开发工程师</div>
+                <p id="exp2-desc">专注于高互动性的 Web UI 开发与数据可视化大屏打造，独立完成了多个大型数据流平台的交互设计。</p>
+            </div>
+        </section>
+
+        <!-- 个人项目 -->
+        <section id="projects-section">
+            <h2 id="proj-heading">核心项目</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3 id="proj1-title">📈 数据视界 (DataVision)</h3>
+                    <p id="proj1-desc">基于 R 语言与 Web 结合的流媒体数据分析平台，支持全自动化清理数据并生成动态词云与走势图。</p>
+                </div>
+                <div class="project-card">
+                    <h3 id="proj2-title">🎮 像素地下城</h3>
+                    <p id="proj2-desc">基于 HTML5 Canvas 和 原生 JavaScript 开发的轻量级网页端 RPG 游戏，拥有完整的装备与战斗系统。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 专业技能 -->
+        <section id="skills-section">
+            <h2 id="skills-heading">专业技能</h2>
+            <div class="skills-container" id="skills-list">
+                <span class="skill-tag">JavaScript / TypeScript</span>
+                <span class="skill-tag">React / Vue.js</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">R Language (Data Vis)</span>
+                <span class="skill-tag">HTML5 Canvas</span>
+                <span class="skill-tag">UI/UX Design</span>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section id="contact-section">
+            <h2 id="contact-heading">联系我</h2>
+            <div class="contact-info">
+                <span>Email: <a href="mailto:alex.dev@example.com">alex.dev@example.com</a></span>
+                <span>GitHub: <a href="#" target="_blank">github.com/alexdev</a></span>
+                <span>LinkedIn: <a href="#" target="_blank">linkedin.com/in/alexdev</a></span>
+            </div>
+        </section>
+    </div>
+
+    <!-- 语言切换 JavaScript -->
+    <script>
+        // 定义中英文语料库
+        const i18n = {
+            zh: {
+                langBtn: "English",
+                name: "张俊杰",
+                title: "资深全栈工程师 & 独立开发者",
+                aboutHeading: "关于我",
+                aboutText: "拥有 5 年以上全栈开发经验，热衷于构建高效、可扩展且用户体验极佳的 Web 应用程序。擅长现代前端框架、微服务架构以及数据可视化分析。",
+                expHeading: "工作经历",
+                exp1Time: "2024 - 至今",
+                exp1Company: "TechInnovate 科技公司",
+                exp1Title: "高级全栈开发工程师",
+                exp1Desc: "负责核心 SaaS 平台的设计与开发，将系统性能提升了 40%，并带领团队完成了向微服务架构的迁移。",
+                exp2Time: "2021 - 2024",
+                exp2Company: "PixelCraft 工作室",
+                exp2Title: "前端开发工程师",
+                exp2Desc: "专注于高互动性的 Web UI 开发与数据可视化大屏打造，独立完成了多个大型数据流平台的交互设计。",
+                projHeading: "核心项目",
+                proj1Title: "📈 数据视界 (DataVision)",
+                proj1Desc: "基于 R 语言与 Web 结合的流媒体数据分析平台，支持全自动化清理数据并生成动态词云与走势图。",
+                proj2Title: "🎮 像素地下城",
+                proj2Desc: "基于 HTML5 Canvas 和 原生 JavaScript 开发的轻量级网页端 RPG 游戏，拥有完整的装备与战斗系统。",
+                skillsHeading: "专业技能",
+                contactHeading: "联系我"
+            },
+            en: {
+                langBtn: "简体中文",
+                name: "Alex Chen",
+                title: "Senior Full-Stack Engineer & Indie Developer",
+                aboutHeading: "About Me",
+                aboutText: "With over 5 years of experience in full-stack development, I am passionate about building efficient, scalable, and user-centric web applications. Specialized in modern frontend frameworks, microservices, and data visualization.",
+                expHeading: "Experience",
+                exp1Time: "2024 - Present",
+                exp1Company: "TechInnovate Co.",
+                exp1Title: "Senior Full-Stack Engineer",
+                exp1Desc: "Led the architecture and development of the core SaaS platform, boosting system performance by 40% and migrating legacy systems to microservices.",
+                exp2Time: "2021 - 2024",
+                exp2Company: "PixelCraft Studio",
+                exp2Title: "Frontend Developer",
+                exp2Desc: "Focused on highly interactive Web UIs and large-scale data visualization dashboards, independently designing complex data-stream interactions.",
+                projHeading: "Featured Projects",
+                proj1Title: "📈 DataVision Platform",
+                proj1Desc: "An R-language and web-integrated streaming data analysis tool, supporting automated data cleansing, word clouds, and trend charting.",
+                proj2Title: "🎮 Pixel Dungeon",
+                proj2Desc: "A lightweight browser-based RPG game built with HTML5 Canvas and pure JavaScript, featuring full equipment and combat mechanics.",
+                skillsHeading: "Skills",
+                contactHeading: "Contact"
+            }
+        };
+
+        // 当前语言状态，默认为中文
+        let currentLang = 'zh';
+
+        function toggleLanguage() {
+            // 切换状态
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            const data = i18n[currentLang];
+
+            // 批量更新 DOM 元素的文本
+            document.getElementById('langBtn').innerText = data.langBtn;
+            document.getElementById('name').innerText = data.name;
+            document.getElementById('title').innerText = data.title;
+            
+            document.getElementById('about-heading').innerText = data.aboutHeading;
+            document.getElementById('about-text').innerText = data.aboutText;
+            
+            document.getElementById('exp-heading').innerText = data.expHeading;
+            document.getElementById('exp1-time').innerText = data.exp1Time;
+            document.getElementById('exp1-company').innerText = data.exp1Company;
+            document.getElementById('exp1-title').innerText = data.exp1Title;
+            document.getElementById('exp1-desc').innerText = data.exp1Desc;
+            
+            document.getElementById('exp2-time').innerText = data.exp2Time;
+            document.getElementById('exp2-company').innerText = data.exp2Company;
+            document.getElementById('exp2-title').innerText = data.exp2Title;
+            document.getElementById('exp2-desc').innerText = data.exp2Desc;
+            
+            document.getElementById('proj-heading').innerText = data.projHeading;
+            document.getElementById('proj1-title').innerText = data.proj1Title;
+            document.getElementById('proj1-desc').innerText = data.proj1Desc;
+            document.getElementById('proj2-title').innerText = data.proj2Title;
+            document.getElementById('proj2-desc').innerText = data.proj2Desc;
+            
+            document.getElementById('skills-heading').innerText = data.skillsHeading;
+            document.getElementById('contact-heading').innerText = data.contactHeading;
+            
+            // 改变页面的 html lang 属性
+            document.documentElement.lang = currentLang;
+        }
+    </script>
+</body>
+</html>
